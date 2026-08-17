@@ -1,0 +1,18 @@
+- [x] Analizar estructura existente
+- [ ] Crear tabla SQL (proveedores + compras + detalle_compras)
+- [ ] Crear módulo backend: api/modules/proveedores.php
+- [ ] Crear módulo backend: api/modules/compras.php
+- [ ] Crear endpoint: api/proveedores.php
+- [ ] Crear endpoint: api/compras.php
+- [ ] Actualizar api/funciones.php (cargar nuevos módulos)
+- [ ] Renombrar ProveedoresComponent existente (IA) a AnalisisVentasComponent
+- [ ] Crear FormProveedor.vue
+- [ ] Crear AgregarProveedor.vue
+- [ ] Crear EditarProveedor.vue
+- [ ] Crear ProveedoresComponent.vue (nuevo: gestión de proveedores)
+- [ ] Crear RegistrarCompra.vue
+- [ ] Crear ComprasComponent.vue
+- [ ] Crear ReporteCompras.vue
+- [ ] Actualizar router/index.js
+- [ ] Actualizar EncabezadoComponent.vue (navbar)
+- [ ] Verificar consistencia

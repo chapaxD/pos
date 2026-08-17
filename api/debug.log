@@ -1,0 +1,404 @@
+Acción: obtener
+Acción: obtener
+Payload recibido: null
+Payload recibido: null
+Payload recibido: null
+Payload recibido: null
+Payload recibido: null
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nombre_de_usuario","password":"contrase\u00f1a"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: null
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: null
+Payload recibido: null
+Payload recibido: null
+Payload recibido: null
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex ","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex ","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex ","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":9}
+Payload recibido: {"accion":"editar","usuario":{"id":9,"usuario":"Chapa","nombre":"Chapa Andia","telefono":"69249124","rol_id":3}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"chapa","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"chapa","password":"12345678"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger ","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"eliminar","id":21}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"eliminar","id":14}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":13}
+Payload recibido: {"accion":"editar","usuario":{"id":13,"usuario":"nuevo","nombre":"nuevo nuevo","telefono":"2356898966","rol_id":3}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nuevo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":1}
+Payload recibido: {"accion":"editar","usuario":{"id":1,"usuario":"paco","nombre":"Francisco Rivera ","telefono":"2311459874","rol_id":2}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":12}
+Payload recibido: {"accion":"editar","usuario":{"id":12,"usuario":"Mario","nombre":"paco paco","telefono":"12345678","rol_id":2}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nuevo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"Adrian ","nombre":"Adrian Reyes","telefono":"23565964"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":1}
+Payload recibido: {"accion":"editar","usuario":{"id":1,"usuario":"paco","nombre":"Francisco Rivera Rivero ","telefono":"2311459874","rol_id":2}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":1}
+Payload recibido: {"accion":"editar","usuario":{"id":1,"usuario":"paco","nombre":"Francisco Rivera Rivero","telefono":"2311459874","rol_id":2}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario25198"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nuevo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":1}
+Payload recibido: {"accion":"editar","usuario":{"id":1,"usuario":"paco","nombre":"Francisco Rivera Rivero","telefono":"2311459874","rol_id":2}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nuevo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger ","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger ","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"nuevo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"alex","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"Rafo","nombre":"Rafael Alvares","telefono":"3265332","rol_id":1}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Rafo","password":"rogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Rafo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Rafo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Rafo","password":"RogerAndia"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"rafo","nombre":"rafael alvares","telefono":"211455412","rol_id":1}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"rafo","nombre":"rafael alvares","telefono":"12542154","rol_id":1}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"rafo","nombre":"rafael alvares","telefono":"1578455","rol_id":1}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"registrar","usuario":{"usuario":"rafo","nombre":"rafael alavares","telefono":"21547854","rol_id":1}}
+Acción: registrar
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":3}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Admin12345678"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"PacoHunter123"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"paco","password":"PacoHunter123"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"paco","password":"PacoHunter"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"paco","password":"PacoHunter"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"paco","password":"PacoHunter"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario21985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Alex","password":"Mario21985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener_por_id","id":9}
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
