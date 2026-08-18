@@ -208,7 +208,7 @@
                     if(resultado) {
                         this.$buefy.toast.open({
                             type: 'is-success',
-                            message: 'Compra registrada con éxito. Stock actualizado.'
+                            message: 'Compra registrada. Stock y costo promedio actualizados.'
                         })
                         this.$router.push('/compras')
                     }

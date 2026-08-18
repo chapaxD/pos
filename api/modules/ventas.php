@@ -15,16 +15,23 @@ function obtenerTotalesVentasPorMes($anio) {
 }
 
 function obtenerTotalesComprasPorMes($anio) {
-    $sentencia = "SELECT EXTRACT(MONTH FROM fecha_entrada) AS mes, SUM(existencia * preciocompra) AS \"totalCompras\" 
-          FROM productos 
-          WHERE EXTRACT(YEAR FROM fecha_entrada) = ? 
-          GROUP BY EXTRACT(MONTH FROM fecha_entrada) 
+    // Las compras deben salir del historial real de compras, no del stock y
+    // costo actuales de productos (que cambian con cada reposición).
+    $sentencia = "SELECT EXTRACT(MONTH FROM c.fecha) AS mes,
+                    COALESCE(SUM(dc.cantidad * dc.precio_compra), 0) AS \"totalCompras\"
+          FROM compras c
+          INNER JOIN detalle_compras dc ON dc.idcompra = c.id
+          WHERE EXTRACT(YEAR FROM c.fecha) = ?
+          GROUP BY EXTRACT(MONTH FROM c.fecha)
           ORDER BY mes ASC";
     return selectPrepare($sentencia, [$anio]);
 }
 
 function obtenerUtilidadPorMes($anio) {
-    $sentencia = "SELECT EXTRACT(MONTH FROM v.fecha) AS mes, SUM(pv.cantidad * (pv.precio - p.preciocompra)) AS \"utilidad\" 
+    asegurarTablaInventarioInicial();
+    $costoHistorico = sqlCostoHistoricoEnFecha('p', 'pv', 'v');
+    $sentencia = "SELECT EXTRACT(MONTH FROM v.fecha) AS mes,
+                    SUM(pv.cantidad * (pv.precio - ({$costoHistorico}))) AS \"utilidad\"
                   FROM productos_vendidos pv
                   INNER JOIN ventas v ON v.id = pv.idreferencia AND pv.tipo = 'venta'
                   INNER JOIN productos p ON p.id = pv.idproducto
@@ -247,6 +254,14 @@ function obtenerVentasPorMesYProducto() {
                   ORDER BY mes, nombre_producto";
 
     return selectQuery($sentencia, []);
+}
+
+function obtenerTotalesVentasMensualesParaAnalisis() {
+    $sentencia = "SELECT TO_CHAR(fecha, 'YYYY-MM') AS mes, COALESCE(SUM(total), 0) AS total_ventas
+        FROM ventas
+        GROUP BY TO_CHAR(fecha, 'YYYY-MM')
+        ORDER BY mes ASC";
+    return selectQuery($sentencia);
 }
 
 function obtenerDatosVentasCrudos() {

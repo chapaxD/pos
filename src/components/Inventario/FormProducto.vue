@@ -10,15 +10,18 @@
         </b-field>
 
         <b-field grouped group-multiline>
-            <b-field label="Precio compra" expanded>
-                <b-input step="any" icon="currency-usd" type="number" placeholder="Precio de compra" v-model="producto.precioCompra"></b-input>
+            <b-field :label="soloCatalogo ? 'Costo de referencia' : 'Precio compra'" expanded>
+                <b-input step="any" icon="currency-usd" type="number" placeholder="Precio de compra" v-model="producto.precioCompra" :disabled="producto.costoBloqueado"></b-input>
             </b-field>
+            <p v-if="producto.costoBloqueado" class="help is-info mb-3">
+                El costo se actualiza al registrar compras o carga inicial. No se puede editar manualmente.
+            </p>
 
             <b-field label="Precio venta" expanded>
                 <b-input step="any" icon="currency-usd" type="number" placeholder="Precio de venta" v-model="producto.precioVenta" :min="producto.precioCompra"></b-input>
             </b-field>
             
-            <b-field label="Existencia" expanded>
+            <b-field v-if="!soloCatalogo" label="Existencia" expanded>
                 <b-numberinput min="1" type="is-info" placeholder="Existencia" v-model="producto.existencia">
                 </b-numberinput>
             </b-field>
@@ -82,7 +85,7 @@
     import ErroresComponent from '../Extras/ErroresComponent'
     export default{
         name: "FormProducto",
-        props: ['productoProp'],
+        props: ['productoProp', 'soloCatalogo'],
         components: { ErroresComponent },
 
         data:()=>({
@@ -99,6 +102,7 @@
                 cantidadMayoreo: 0,
                 categoria: "",
                 marca:"",
+                costoBloqueado: false,
                 fecha_entrada: new Date().toISOString().slice(0, 16)  // Formato adecuado para datetime-local (YYYY-MM-DDTHH:mm)
             },
             mensajesError: []
@@ -110,6 +114,7 @@
             this.producto = this.productoProp
             this.producto.vendidoMayoreo = (this.productoProp.vendidoMayoreo === 1) ? true : false
             this.producto.cantidadMayoreo = parseInt(this.productoProp.cantidadMayoreo)
+            this.producto.costoBloqueado = !!this.productoProp.costoBloqueado
         },
 
         methods: {
@@ -120,7 +125,6 @@
                 "Nombre": this.producto.nombre,
                 "Precio compra": this.producto.precioCompra,
                 "Precio venta": this.producto.precioVenta,
-                "Existencia": this.producto.existencia,
                 "Fecha Entrada": this.producto.fecha_entrada // Incluir fecha de entrada
             }
             this.mensajesError = Utiles.validarDatos(producto)

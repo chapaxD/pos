@@ -48,12 +48,22 @@ function registrarDetalleCompra($productos, $idCompra) {
 }
 
 function aumentarStockProductos($productos) {
-    $sentencia = "UPDATE productos SET existencia = existencia + ?, preciocompra = ? WHERE id = ?";
     $resultados = [];
     foreach ($productos as $producto) {
+        $actual = obtenerProductoPorId((int)$producto->id);
+        if (!$actual) continue;
+
+        $nuevoCosto = calcularCostoPromedioPonderado(
+            $actual->existencia,
+            $actual->precioCompra,
+            $producto->cantidad,
+            $producto->precioCompra
+        );
+
+        $sentencia = "UPDATE productos SET existencia = existencia + ?, preciocompra = ? WHERE id = ?";
         $parametros = [
             (float)$producto->cantidad,
-            (float)$producto->precioCompra,
+            round($nuevoCosto, 2),
             (int)$producto->id
         ];
         $ok = editar($sentencia, $parametros);
@@ -161,16 +171,69 @@ function obtenerComprasPorProveedor($idProveedor) {
 }
 
 function eliminarCompra($id) {
-    // Primero eliminar detalle
-    $sentenciaDetalle = "DELETE FROM detalle_compras WHERE idcompra = ?";
-    eliminar($sentenciaDetalle, [$id]);
-    
-    // Luego eliminar compra
-    $sentencia = "DELETE FROM compras WHERE id = ?";
-    $resultado = eliminar($sentencia, [$id]);
-    
-    if ($resultado) {
-        registrarLog("COMPRA ELIMINADA", "Se eliminó la compra #$id");
+    $db = null;
+    try {
+        $id = (int)$id;
+        $db = conectarBD();
+        $db->beginTransaction();
+
+        $stmt = $db->prepare(
+            'SELECT dc.cantidad, dc.idproducto, p.nombre, p.existencia, p.preciocompra
+             FROM detalle_compras dc
+             INNER JOIN productos p ON p.id = dc.idproducto
+             WHERE dc.idcompra = ?'
+        );
+        $stmt->execute([$id]);
+        $detalle = $stmt->fetchAll();
+
+        if (!$detalle) {
+            throw new Exception('Compra no encontrada o sin productos asociados.');
+        }
+
+        $actualizaciones = [];
+        foreach ($detalle as $linea) {
+            $existenciaActual = (float)$linea->existencia;
+            $cantidadRevertir = (float)$linea->cantidad;
+            if ($existenciaActual < $cantidadRevertir) {
+                throw new Exception(
+                    'No se puede eliminar: stock insuficiente para "' . $linea->nombre .
+                    '" (hay ' . $existenciaActual . ', se requieren ' . $cantidadRevertir . ' para revertir).'
+                );
+            }
+
+            $idProducto = (int)$linea->idproducto;
+            $nuevaExistencia = $existenciaActual - $cantidadRevertir;
+            $costoHistorial = obtenerCostoPromedioDesdeHistorial($idProducto, $id);
+            $nuevoCosto = $costoHistorial !== null ? $costoHistorial : (float)$linea->preciocompra;
+
+            $actualizaciones[] = [
+                'idProducto' => $idProducto,
+                'existencia' => $nuevaExistencia,
+                'costo' => $nuevoCosto,
+            ];
+        }
+
+        $stmt = $db->prepare('DELETE FROM detalle_compras WHERE idcompra = ?');
+        $stmt->execute([$id]);
+
+        $stmt = $db->prepare('DELETE FROM compras WHERE id = ?');
+        $stmt->execute([$id]);
+        if ($stmt->rowCount() === 0) {
+            throw new Exception('Compra no encontrada.');
+        }
+
+        $stmt = $db->prepare('UPDATE productos SET existencia = ?, preciocompra = ? WHERE id = ?');
+        foreach ($actualizaciones as $item) {
+            $stmt->execute([$item['existencia'], $item['costo'], $item['idProducto']]);
+        }
+
+        $db->commit();
+        registrarLog('COMPRA ELIMINADA', "Se eliminó la compra #$id y se revirtió el stock.");
+        return ['ok' => true, 'mensaje' => 'Compra eliminada. Stock y costo promedio actualizados.'];
+    } catch (Exception $e) {
+        if ($db && $db->inTransaction()) {
+            $db->rollBack();
+        }
+        return ['ok' => false, 'mensaje' => $e->getMessage()];
     }
-    return $resultado;
 }

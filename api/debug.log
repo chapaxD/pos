@@ -402,3 +402,10 @@ Acción: obtener
 Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
 Payload recibido: {"accion":"obtener"}
 Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"obtener"}
+Acción: obtener
+Payload recibido: {"accion":"iniciar_sesion","usuario":{"usuario":"Roger","password":"Mario251985"}}
+Payload recibido: {"accion":"obtener"}
+Acción: obtener

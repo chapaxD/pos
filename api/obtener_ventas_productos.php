@@ -10,8 +10,8 @@ $payload = json_decode(file_get_contents("php://input"));
 // Verificar que la acción sea 'obtener_ventas'
 if (isset($payload->accion) && $payload->accion === 'obtener_ventas') {
     try {
-        // Llamar a la función para obtener las ventas
-        $ventas = obtenerVentasPorMesYProducto();
+        // Serie mensual de importes vendidos para el pronóstico.
+        $ventas = obtenerTotalesVentasMensualesParaAnalisis();
 
         // Devolver los resultados como JSON
         echo json_encode($ventas);

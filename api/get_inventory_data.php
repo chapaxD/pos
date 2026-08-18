@@ -2,6 +2,9 @@
 include_once 'funciones.php';
 include_once 'encabezado.php';
 
+asegurarTablaInventarioInicial();
+$costoHistorico = sqlCostoHistoricoEnFecha('p', 'pv', 'v');
+
 $sql = "
 SELECT 
     pv.id AS id_proceso, -- ID del registro en la tabla productos_vendidos
@@ -12,8 +15,13 @@ SELECT
     pv.tipo AS accion, -- Tipo de acción ('venta', 'apartado', etc.)
     v.fecha AS fecha_salida, -- Fecha de la venta desde la tabla ventas
     p.nombre AS nombre_producto, -- Nombre del producto desde la tabla productos
-    p.preciocompra AS precio_compra, -- Precio de compra del producto
-    p.fecha_entrada, -- Fecha de entrada del producto
+    ({$costoHistorico}) AS costo_historico,
+    COALESCE((
+        SELECT MAX(co.fecha)
+        FROM detalle_compras dc
+        INNER JOIN compras co ON co.id = dc.idcompra
+        WHERE dc.idproducto = pv.idproducto AND co.fecha <= v.fecha
+    ), p.fecha_entrada) AS fecha_entrada_estimada,
     c.nombrecategoria AS categoria, -- Categoría del producto
     m.nombremarca AS marca -- Marca del producto
 FROM 
@@ -51,7 +59,9 @@ foreach ($result as $row) {
 
         $article = $row->articulo_id;
         $quantity = (float)$row->cantidad;
-        $precioCompra = (float)$row->precio_compra;
+        // Costo promedio ponderado de las compras existentes al momento de vender.
+        // Evita que una reposición nueva altere la utilidad de ventas pasadas.
+        $precioCompra = (float)$row->costo_historico;
         $precioVenta = (float)$row->precio_unitario;
         $gananciaPorUnidad = $precioVenta - $precioCompra;
         $gananciaTotal = $gananciaPorUnidad * $quantity;
@@ -60,8 +70,8 @@ foreach ($result as $row) {
         $articleNames[$article] = $row->nombre_producto;
 
         // Calcular duración basada en la fecha de entrada y la fecha de venta
-        if (!empty($row->fecha_entrada)) {
-            $entrada = new DateTime($row->fecha_entrada);
+        if (!empty($row->fecha_entrada_estimada)) {
+            $entrada = new DateTime($row->fecha_entrada_estimada);
             $salida = $date;
             $duration = $entrada->diff($salida)->days;
 
@@ -78,11 +88,13 @@ foreach ($result as $row) {
                 'quantity' => 0,
                 'gananciaTotal' => 0,
                 'costoTotal' => 0,
+                'ingresoTotal' => 0,
             ];
         }
         $profitData[$article]['quantity'] += $quantity;
         $profitData[$article]['gananciaTotal'] += $gananciaTotal;
         $profitData[$article]['costoTotal'] += $precioCompra * $quantity;
+        $profitData[$article]['ingresoTotal'] += $precioVenta * $quantity;
 
         // Calcular rentabilidad estándar
         $profitData[$article]['rentabilidad'] = $profitData[$article]['costoTotal'] > 0 

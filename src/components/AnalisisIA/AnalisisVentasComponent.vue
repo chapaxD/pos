@@ -1,247 +1,134 @@
 <template>
-  <div>
-  <div class = "box">
-    <p class="title is-2">Análisis y predicción de ventas </p>
-
-    <!-- Botón para cargar los datos -->
-    <b-button type="is-primary" size="is-medium" class="is-rounded" icon-left="plus" @click="cargarTotalesPorMes">
-			Generar Prediccion
-		</b-button>
-    <br>
-     <!-- Selector para el tipo de gráfico -->
-     <div class="field mt-4">
-        <label class="label">Selecciona el tipo de gráfico:</label>
-        <div class="control">
-          <div class="select">
-            <select v-model="chartType">
-              <option value="line">Línea</option>
-              <option value="bar">Barras</option>
-              <option value="area">Área</option>
-              <option value="radar">Radar</option>
-              <option value="heatmap">Mapa de Calor</option>
-              <option value="scatter">dispersión</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    <!-- Componente de gráfico de ApexCharts -->
-    <apexchart
-      v-if="totalesMeses.length > 0"
-      :type="chartType"
-      height="600"
-      :options="chartOptions"
-      :series="chartSeries"
-    ></apexchart>
-
-    <!-- Mensaje cuando no hay datos -->
-     <h1 class="b">En este módulo verificamos la variación de las ventas realizadas en meses anteriores y, de igual modo, tenemos los datos de los próximos meses. La cantidad predicha nos permite calcular si alcanzaremos buenos niveles de venta o no.</h1>
-    <p v-if="totalesMeses.length === 0">No se encontraron datos de ventas para mostrar.</p>
-  </div>
-</div>
+  <section class="box">
+    <p class="title is-2">Análisis y predicción de ventas</p>
+    <p class="subtitle is-6">Ventas mensuales en Bs. El pronóstico se muestra separado de los datos reales.</p>
+    <b-button type="is-primary" size="is-medium" class="is-rounded" icon-left="chart-line" @click="cargarDatos" :loading="cargando">Generar predicción</b-button>
+    <div v-if="modelo" class="notification is-info is-light mt-4">Modelo utilizado: <strong>{{ modelo }}</strong>. Horizonte: {{ mesesPronostico }} meses.</div>
+    <apexchart v-if="series.length" class="mt-4" type="line" height="500" :options="chartOptions" :series="series" />
+    <p v-if="!cargando && !series.length" class="mt-4">No hay ventas suficientes para generar el análisis.</p>
+  </section>
 </template>
 
 <script>
-import VueApexCharts from "vue-apexcharts";  // Para Vue 3.x
-import * as tf from '@tensorflow/tfjs';  // Importar TensorFlow.js
-import HttpService from '../../Servicios/HttpService';
+import VueApexCharts from 'vue-apexcharts'
+import HttpService from '../../Servicios/HttpService'
 
 export default {
+  name: 'AnalisisVentasComponent',
   props: ['mode'],
-  components: {
-    apexchart: VueApexCharts,
-  },
+  components: { apexchart: VueApexCharts },
   data() {
     return {
-      totalesMeses: [], // Aquí se guardarán los totales por mes recibidos de la API
-      salesData: {},  // Aquí se guardarán los datos procesados para las predicciones
-      chartType: "line", // Controla el tipo de gráfico
+      cargando: false,
+      mesesPronostico: 6,
+      modelo: '',
+      series: [],
       chartOptions: {
-        chart: {
-          id: 'sales-chart',
-        },
-        theme: {
-          mode: this.mode || (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
-        },
-        xaxis: {
-          type: 'category',  // Usar tipo categoría para los meses
-        },
-        yaxis: {
-          title: {
-            text: 'Ventas',
-          },
-        },
-      },
-      chartSeries: [],  // Datos para las series del gráfico
-    };
+        chart: { id: 'pronostico-ventas', toolbar: { show: true } },
+        stroke: { curve: 'smooth', width: [3, 3], dashArray: [0, 6] },
+        xaxis: { categories: [] },
+        yaxis: { title: { text: 'Ventas (Bs.)' }, labels: { formatter: valor => `Bs. ${Number(valor).toFixed(0)}` } },
+        tooltip: { y: { formatter: valor => valor === null ? '' : `Bs. ${Number(valor).toFixed(2)}` } },
+        colors: ['#10b981', '#6366f1'],
+        theme: { mode: this.mode || (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light') },
+        legend: { position: 'top' }
+      }
+    }
   },
   watch: {
-    mode(newVal) {
-      this.chartOptions.theme.mode = newVal;
-      this.chartOptions = { ...this.chartOptions };
+    mode(nuevoModo) {
+      this.chartOptions = { ...this.chartOptions, theme: { mode: nuevoModo } }
     }
   },
   methods: {
-    // Método para cargar los totales por mes desde la API
-    cargarTotalesPorMes() {
-      // Llamada a la API con los parámetros adecuados
-      HttpService.obtenerConConsultas('obtener_ventas_productos.php', {
-        accion: 'obtener_ventas',
-        anioSeleccionado: '2023', // Cambia esto por el año que necesitas
-      }).then(resultado => {
-        console.log('Resultado recibido de la API:', resultado); // Verifica qué datos se reciben
-
-        // Verificar que los datos recibidos son válidos
-        if (Array.isArray(resultado) && resultado.length > 0) {
-          this.totalesMeses = resultado;  // Guardar los totales por mes
-          this.salesData = this.formatearDatosParaPredicciones(resultado); // Formatear los datos para las predicciones
-          this.mostrarGrafico();  // Mostrar el gráfico
-          this.generarPredicciones();  // Generar las predicciones
-        } else {
-          console.error('Los datos recibidos no tienen el formato esperado o están vacíos');
+    async cargarDatos() {
+      this.cargando = true
+      try {
+        const resultado = await HttpService.obtenerConConsultas('obtener_ventas_productos.php', { accion: 'obtener_ventas' })
+        if (!Array.isArray(resultado) || !resultado.length) {
+          this.series = []
+          return
         }
-      }).catch(error => {
-        console.error("Error al obtener los totales por mes:", error);
-      });
-    },
-
-    // Método para formatear los datos recibidos de la API para predicciones y gráfico
-    formatearDatosParaPredicciones(data) {
-      let ventasPorMes = {};
-
-      // Organizar los datos por mes y producto
-      data.forEach((registro) => {
-        const { mes, nombre_producto, cantidad_vendida } = registro;
-        if (!ventasPorMes[mes]) {
-          ventasPorMes[mes] = {};
-        }
-        ventasPorMes[mes][nombre_producto] = cantidad_vendida;
-      });
-
-      console.log("Datos formateados para las predicciones:", ventasPorMes);  // Verifica los datos formateados
-
-      return ventasPorMes;
-    },
-
-    // Método para preparar los datos para el gráfico
-    mostrarGrafico() {
-      const { labels, dataset } = this.prepararDatos(this.salesData);
-
-      console.log("Datos para el gráfico:", dataset);  // Verifica los datos para el gráfico
-
-      this.chartSeries = dataset;  // Asignar los datos de las series al gráfico
-      this.chartOptions = {
-        chart: {
-          id: "sales-chart",
-        },
-        xaxis: {
-          categories: labels,  // Asignar las etiquetas del eje X (meses)
-        },
-        theme: {
-          mode: this.mode || (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
-        },
-        yaxis: {
-          title: {
-            text: "Ventas",
-          },
-        },
-      };
-    },
-
-    // Método para preparar los datos para el gráfico y las predicciones
-    prepararDatos(data) {
-      const labels = Object.keys(data).sort();  // Ordenar por mes
-      const articles = [
-        ...new Set(labels.flatMap((month) => Object.keys(data[month]))),
-      ];
-
-      const dataset = articles.map((article) => {
-        return {
-          name: article,
-          data: labels.map((month) => data[month][article] || 0),
-        };
-      });
-
-      return { labels, dataset };
-    },
-
-// Método para generar predicciones usando TensorFlow.js
-  // Método para generar predicciones usando TensorFlow.js
- // Método para generar predicciones usando TensorFlow.js
-async generarPredicciones() {
-  const labels = Object.keys(this.salesData).sort();
-  const dataset = this.prepararDatos(this.salesData).dataset;
-  if (dataset.length === 0) return;
-
-  // 1. Preparación y Normalización Profesional
-  const labelsNumericos = labels.map((_, index) => index);
-  const ysData = labelsNumericos.map((_, i) => dataset.map(d => Number(d.data[i]) || 0));
-  
-  // Encontrar el valor máximo para normalizar (evita que la red se sature)
-  const maxVal = Math.max(...ysData.flat(), 1); 
-  const ysDataNormalized = ysData.map(row => row.map(val => val / maxVal));
-
-  // 2. Arquitectura de Red Optimizada
-  const model = tf.sequential();
-  model.add(tf.layers.dense({ units: 128, inputShape: [1], activation: "relu" }));
-  model.add(tf.layers.dense({ units: 128, activation: "relu" }));
-  model.add(tf.layers.dropout({ rate: 0.1 })); // Reducido para mejor ajuste en pocos datos
-  model.add(tf.layers.dense({ units: 64, activation: "relu" }));
-  // Capa de salida con activación 'relu' para asegurar resultados no negativos
-  model.add(tf.layers.dense({ units: dataset.length, activation: 'relu' })); 
-  
-  model.compile({ optimizer: tf.train.adam(0.01), loss: "meanSquaredError" });
-
-  const xs = tf.tensor2d(labelsNumericos.map((i) => [i]), [labelsNumericos.length, 1]);
-  const ys = tf.tensor2d(ysDataNormalized, [labelsNumericos.length, dataset.length]);
-
-  try {
-    // 3. Entrenamiento con monitoreo
-    await model.fit(xs, ys, {
-      epochs: 800,
-      callbacks: tf.callbacks.earlyStopping({ monitor: "loss", patience: 30 }),
-    });
-
-    // 4. Generación de Predicciones y Des-normalización
-    const nextIndices = [...Array(6).keys()].map(i => [i + labelsNumericos.length]);
-    const futureX = tf.tensor2d(nextIndices, [6, 1]);
-    const predictionsNormalized = model.predict(futureX);
-    const predsArrayNormalized = await predictionsNormalized.array();
-
-    // Volver a la escala original (Des-normalización)
-    const predsArray = predsArrayNormalized.map(row => row.map(val => Math.round(val * maxVal)));
-
-    const futureLabels = Array.from({ length: 6 }, (_, i) => {
-      const date = new Date();
-      date.setMonth(date.getMonth() + i + 1); // Empezar en el mes siguiente
-      return date.toISOString().substring(0, 7);
-    });
-
-    const futureDataset = dataset.map((d, index) => {
-      const predData = predsArray.map((p) => p[index]);
-      return {
-        ...d,
-        data: [...d.data, ...predData],
-      };
-    });
-
-    // 5. Actualización Visual UI
-    this.chartSeries = futureDataset;
-    this.chartOptions = {
-      ...this.chartOptions,
-      xaxis: {
-        ...this.chartOptions.xaxis,
-        categories: [...labels, ...futureLabels],
+        const historial = this.completarMeses(resultado)
+        const valores = historial.map(item => item.total)
+        const usarHoltWinters = valores.length >= 24
+        const pronostico = usarHoltWinters ? this.holtWintersAditivo(valores, this.mesesPronostico, 12) : this.mediaMovilPonderada(valores, this.mesesPronostico)
+        this.modelo = usarHoltWinters ? 'Holt-Winters (tendencia y estacionalidad anual)' : 'Media móvil ponderada (historial insuficiente para estacionalidad)'
+        const etiquetasFuturas = this.siguientesMeses(historial[historial.length - 1].mes, this.mesesPronostico)
+        this.chartOptions = { ...this.chartOptions, xaxis: { categories: [...historial.map(item => item.mes), ...etiquetasFuturas] } }
+        this.series = [
+          { name: 'Ventas reales', data: [...valores, ...Array(this.mesesPronostico).fill(null)] },
+          { name: 'Pronóstico', data: [...Array(Math.max(valores.length - 1, 0)).fill(null), valores[valores.length - 1], ...pronostico] }
+        ]
+      } catch (error) {
+        this.series = []
+        this.$buefy.toast.open({ type: 'is-danger', message: 'No se pudieron obtener las ventas para el análisis.' })
+      } finally {
+        this.cargando = false
       }
-    };
+    },
 
-  } catch (error) {
-    console.error("Error en el motor de IA:", error);
-  } finally {
-    // Liberar memoria de tensores
-    tf.dispose([xs, ys]);
+    completarMeses(registros) {
+      const totales = Object.fromEntries(registros.map(item => [item.mes, Number(item.total_ventas) || 0]))
+      const meses = Object.keys(totales).sort()
+      const inicio = this.fechaMes(meses[0])
+      const fin = this.fechaMes(meses[meses.length - 1])
+      const resultado = []
+      for (let fecha = new Date(inicio); fecha <= fin; fecha.setMonth(fecha.getMonth() + 1)) {
+        const mes = this.etiquetaMes(fecha)
+        resultado.push({ mes, total: totales[mes] || 0 })
+      }
+      return resultado
+    },
+
+    mediaMovilPonderada(valores, pasos) {
+      const datos = [...valores]
+      const predicciones = []
+      for (let i = 0; i < pasos; i += 1) {
+        const recientes = datos.slice(-3)
+        const pesos = recientes.length === 1 ? [1] : recientes.length === 2 ? [0.4, 0.6] : [0.2, 0.3, 0.5]
+        const prediccion = recientes.reduce((suma, valor, indice) => suma + valor * pesos[indice], 0)
+        const valor = Math.max(0, Math.round(prediccion * 100) / 100)
+        predicciones.push(valor)
+        datos.push(valor)
+      }
+      return predicciones
+    },
+
+    holtWintersAditivo(valores, pasos, periodo) {
+      const nivelInicial = valores.slice(0, periodo).reduce((suma, valor) => suma + valor, 0) / periodo
+      let nivel = nivelInicial
+      let tendencia = (valores.slice(periodo, periodo * 2).reduce((suma, valor) => suma + valor, 0) / periodo - nivelInicial) / periodo
+      const estacionalidad = valores.slice(0, periodo).map(valor => valor - nivelInicial)
+      const alpha = 0.35
+      const beta = 0.15
+      const gamma = 0.2
+      for (let t = periodo; t < valores.length; t += 1) {
+        const indice = t % periodo
+        const nivelAnterior = nivel
+        nivel = alpha * (valores[t] - estacionalidad[indice]) + (1 - alpha) * (nivel + tendencia)
+        tendencia = beta * (nivel - nivelAnterior) + (1 - beta) * tendencia
+        estacionalidad[indice] = gamma * (valores[t] - nivel) + (1 - gamma) * estacionalidad[indice]
+      }
+      return Array.from({ length: pasos }, (_, indice) => Math.max(0, Math.round((nivel + (indice + 1) * tendencia + estacionalidad[(valores.length + indice) % periodo]) * 100) / 100))
+    },
+
+    siguientesMeses(ultimoMes, cantidad) {
+      const fecha = this.fechaMes(ultimoMes)
+      return Array.from({ length: cantidad }, () => {
+        fecha.setMonth(fecha.getMonth() + 1)
+        return this.etiquetaMes(fecha)
+      })
+    },
+
+    fechaMes(mes) {
+      const [anio, numeroMes] = mes.split('-').map(Number)
+      return new Date(anio, numeroMes - 1, 1)
+    },
+
+    etiquetaMes(fecha) {
+      return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`
+    }
   }
 }
-
-  },
-};
 </script>

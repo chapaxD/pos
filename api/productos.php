@@ -50,6 +50,10 @@ switch ($accion) {
 	case 'restar_existencia':
 		echo json_encode(restarExistenciaProducto($payload->cantidad, $payload->id));
 		break;
+
+	case 'registrar_inventario_inicial':
+		echo json_encode(registrarInventarioInicial($payload->movimiento));
+		break;
 	
 	default:
 		echo json_encode("No se reconoce");

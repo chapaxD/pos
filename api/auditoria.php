@@ -1,9 +1,17 @@
 <?php
 
 include_once "encabezado.php";
+
+// Manejar peticiones preflight CORS (OPTIONS)
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
 $payload = json_decode(file_get_contents("php://input"));
 if (!$payload) {
-    http_response_code(500);
+    http_response_code(400);
+    echo json_encode(["error" => "No se recibieron datos válidos."]);
     exit;
 }
 
@@ -17,7 +25,13 @@ $accion = $payload->accion;
 switch ($accion) {
     case 'obtener':
         $limite = $payload->limite ?? 50;
-        echo json_encode(obtenerLogsRecientes($limite));
+        try {
+            $logs = obtenerLogsRecientes($limite);
+            echo json_encode($logs);
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            echo json_encode(["error" => "Error al consultar los logs: " . $e->getMessage()]);
+        }
         break;
 
     default:

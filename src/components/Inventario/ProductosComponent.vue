@@ -56,8 +56,12 @@
                     {{ props.row.nombre }}
                 </b-table-column>
 
-                <b-table-column field="precioCompra" label="Precio compra" sortable v-slot="props">
-                    Bs.{{ props.row.precioCompra }}
+                <b-table-column field="precioCompra" label="Costo" sortable v-slot="props">
+                    <div>
+                        Bs.{{ Number(props.row.precioCompra).toFixed(2) }}
+                        <b-tag v-if="props.row.costoBloqueado" type="is-info" size="is-small" class="ml-1">Promedio</b-tag>
+                        <b-tag v-else type="is-light" size="is-small" class="ml-1">Referencia</b-tag>
+                    </div>
                 </b-table-column>
 
                 <b-table-column field="precioVenta" label="Precio venta" sortable v-slot="props">
@@ -101,15 +105,9 @@
                     </b-button>
                 </b-table-column>
 
-                <b-table-column field="editar" label="Agregar" v-slot="props">
-                    <b-button type="is-primary" @click="agregarExistencia(props.row)">
-                        <b-icon icon="plus" />
-                    </b-button>
-                </b-table-column>
-
-                <b-table-column field="editar" label="Quitar" v-slot="props">
-                    <b-button type="is-warning" @click="quitarExistencia(props.row)">
-                        <b-icon icon="minus" />
+                <b-table-column field="inventarioInicial" label="Carga inicial" v-slot="props">
+                    <b-button type="is-primary" :disabled="Number(props.row.existencia) > 0" @click="agregarExistencia(props.row)">
+                        <b-icon icon="package-variant-plus" />
                     </b-button>
                 </b-table-column>
             </b-table>
@@ -162,29 +160,67 @@
                this.$buefy.dialog.prompt({
                    message: '¿Cuántas piezas vas a agregar de ' + producto.nombre + '?',
                    cancelText: 'Cancelar',
-                   confirmText: 'Agregar',
+                   confirmText: 'Continuar',
                    inputAttrs: {
                        type: 'number',
-                       placeholder: 'Escribe la cantidad de productos',
+                       placeholder: 'Cantidad de productos',
                        value: '',
                        min: 1
                    },
                    trapFocus: true,
-                   onConfirm: (value) =>{ 
-                     this.cargando = true
-                     HttpService.registrar('productos.php', {
-                        accion: 'agregar_existencia',
-                        cantidad: value,
-                        id: producto.id
-                     })
-                     .then(registrado => {
-                        if(registrado){
-                           this.cargando = false
-                           this.$buefy.toast.open(value + ' Productos agregados a ' + producto.nombre)
-                           this.obtenerProductos()
+                   onConfirm: (cantidad) =>{
+                     const cantidadNum = parseFloat(cantidad)
+                     if (!cantidadNum || cantidadNum <= 0) {
+                        this.$buefy.toast.open({ type: 'is-danger', message: 'Ingresa una cantidad válida.' })
+                        return
+                     }
+                     this.$buefy.dialog.prompt({
+                        message: 'Costo unitario de la carga inicial (Bs.)',
+                        cancelText: 'Cancelar',
+                        confirmText: 'Registrar carga',
+                        inputAttrs: {
+                            type: 'number',
+                            placeholder: 'Costo por unidad',
+                            value: producto.precioCompra || '',
+                            min: 0,
+                            step: 'any'
+                        },
+                        trapFocus: true,
+                        onConfirm: (costo) => {
+                            const costoNum = parseFloat(costo)
+                            if (isNaN(costoNum) || costoNum < 0) {
+                                this.$buefy.toast.open({ type: 'is-danger', message: 'Ingresa un costo válido.' })
+                                return
+                            }
+                            const idUsuario = parseInt(localStorage.getItem('id')) || 1
+                            this.cargando = true
+                            HttpService.registrar('productos.php', {
+                                accion: 'registrar_inventario_inicial',
+                                movimiento: {
+                                    idProducto: producto.id,
+                                    cantidad: cantidadNum,
+                                    costoUnitario: costoNum,
+                                    idUsuario: idUsuario,
+                                    observacion: 'Carga inicial desde inventario'
+                                }
+                            })
+                            .then(registrado => {
+                                this.cargando = false
+                                if (registrado) {
+                                    this.$buefy.toast.open({
+                                        type: 'is-success',
+                                        message: cantidadNum + ' unidades cargadas. Costo promedio actualizado.'
+                                    })
+                                    this.obtenerProductos()
+                                } else {
+                                    this.$buefy.toast.open({
+                                        type: 'is-danger',
+                                        message: 'No se pudo registrar la carga inicial. Verifica que el producto no tenga stock previo.'
+                                    })
+                                }
+                            })
                         }
                      })
-                    
                   }
                })
             },
@@ -325,7 +361,7 @@
 
             // Generar tabla con los datos de los productos
             doc.autoTable({
-                head: [['Código', 'Nombre', 'Precio Compra', 'Precio Venta', 'Ganancia', 'Existencia', 'Marca', 'Categoría']],
+                head: [['Código', 'Nombre', 'Costo promedio', 'Precio Venta', 'Ganancia', 'Existencia', 'Marca', 'Categoría']],
                 body: inventarioData,
                 startY: 30,
                 styles: { fontSize: 10 },
@@ -370,7 +406,7 @@
             ]);
 
             // Cabecera de las columnas
-            const cabecera = ['Código', 'Nombre', 'Precio Compra', 'Precio Venta', 'Ganancia', 'Existencia', 'Marca', 'Categoría'];
+            const cabecera = ['Código', 'Nombre', 'Costo promedio', 'Precio Venta', 'Ganancia', 'Existencia', 'Marca', 'Categoría'];
 
             // Crear la hoja de datos (worksheet)
             const ws = XLSX.utils.aoa_to_sheet([cabecera, ...inventarioData]);

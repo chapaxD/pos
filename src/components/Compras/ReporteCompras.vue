@@ -140,13 +140,20 @@
             eliminarCompra(id) {
                 this.$buefy.dialog.confirm({
                     title: 'Eliminar compra',
-                    message: '¿Estás seguro de eliminar esta compra?<br><small class="has-text-danger">Esto no revertirá el stock.</small>',
+                    message: '¿Eliminar esta compra?<br><small>Se revertirá el stock y se recalculará el costo promedio de cada producto.</small>',
                     confirmText: 'Eliminar', type: 'is-danger', hasIcon: true,
                     onConfirm: () => {
                         HttpService.eliminar('compras.php', { accion: 'eliminar', id: id })
-                        .then(() => {
-                            this.$buefy.toast.open({ type: 'is-success', message: 'Compra eliminada.' })
-                            this.obtenerCompras()
+                        .then(resultado => {
+                            if (resultado && resultado.ok) {
+                                this.$buefy.toast.open({ type: 'is-success', message: resultado.mensaje || 'Compra eliminada.' })
+                                this.obtenerCompras()
+                                return
+                            }
+                            this.$buefy.toast.open({
+                                type: 'is-danger',
+                                message: (resultado && resultado.mensaje) || 'No se pudo eliminar la compra.'
+                            })
                         })
                     }
                 })
